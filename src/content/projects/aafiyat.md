@@ -4,6 +4,7 @@ summary: "A desktop patient-management system for private clinics in Pakistan â€
 role: "Solo Full-Stack Developer"
 status: "released"
 stack: ["Node.js", "Express", "SQLite", "Supabase", "Electron", "Tailwind CSS"]
+liveUrl: "http://aafiyat.netlify.app/"
 order: 1
 ---
 

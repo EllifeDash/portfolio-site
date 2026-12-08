@@ -26,15 +26,14 @@ export interface ContactInfo {
 export const profile = {
   name: "Abdullah Tayyab",
   alias: "Ellife Dash",
-  title: "Full-Stack Developer specialized in MERN, Electron, and Offline-First PWAs",
-  tagline:
-    "Full-Stack Developer · Offline-First Web Apps & PWAs",
+  title: "Full-Stack Developer — Web Apps, Desktop Tools & Browser Extensions",
+  tagline: "I build software that works in the real world.",
   location: "Punjab, Pakistan",
   timezone: "PKT (UTC+5)",
   summary:
-    "Full-stack developer specializing in offline-first web applications and progressive web apps (PWAs) — software that keeps running through dead zones, power cuts, and bad connections. Five-plus years operating mission-critical systems for a busy public department taught me what \"reliable\" actually costs. I build that discipline into every freelance project, from clinic software to browser extensions.",
+    "Full-stack developer building web apps, desktop tools and browser extensions from first sketch to launch, working remotely with clients anywhere. Five-plus years operating mission-critical systems taught me what \"reliable\" actually costs — I build that discipline into every freelance project.",
   contact: {
-    email: "aeikay99@gmail.com",
+    email: "contact@abdullahtayyab.dev",
     phone: ["+92 324 0096098", "+92 343 8587209"],
     whatsapp: true,
   } as ContactInfo,
@@ -160,8 +159,7 @@ export const profile = {
       "Full-Stack Developer focused on reliability and mission-critical systems.",
     activities: [
       "Working on Aafiyat — offline-first patient management system for clinics",
-      "Maintaining Nankana Home Care and CMS Extension",
-      "Finishing BSc in Computer Science at Virtual University of Pakistan",
+      "Maintaining Nankana Home Care",
       "Continuing CS50 and freeCodeCamp certifications",
     ],
   },

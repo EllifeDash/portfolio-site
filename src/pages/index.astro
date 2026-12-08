@@ -4,27 +4,56 @@ import { profile } from "../data/profile";
 import { getCollection } from "astro:content";
 import PostCard from "../components/PostCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import ServiceCard from "../components/ServiceCard.astro";
 
 const posts = (await getCollection("blog", (p) => !p.data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
 const projects = (await getCollection("projects"))
+  .filter((p) => p.id !== "cms-extension")
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
+
+const services = (await getCollection("services"))
+  .filter((s) => s.data.group === "main")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const steps = [
+  {
+    step: "01",
+    title: "Discovery",
+    text: "Walk me through your actual workflow, your users, and the conditions they work in. I ask questions before I touch a line of code.",
+  },
+  {
+    step: "02",
+    title: "Build",
+    text: "Real code, local-first architecture, no fake demo screens. I build for the environment you actually run in.",
+  },
+  {
+    step: "03",
+    title: "Test in real conditions",
+    text: "Load-shedding, patchy 4G, older hardware — we verify the system holds up where it will actually be used.",
+  },
+  {
+    step: "04",
+    title: "Deploy & support",
+    text: "You own the code, the data stays yours, and I'm available after launch for fixes, tweaks, and improvements.",
+  },
+];
 ---
 
   <Base>
     <section class="container hero">
-      <p class="eyebrow">{profile.title}</p>
-      <h1>{profile.name}</h1>
-      <p class="lede">{profile.tagline}</p>
-      <p class="lede">I build web apps and PWAs that keep working when the internet doesn't.</p>
-      <p class="lede">{profile.summary}</p>
+      <h1>I build software that works in the real world.</h1>
+      <p class="lede">
+        I'm Abdullah, a software developer. I build web apps, desktop tools and
+        browser extensions from first sketch to launch, working remotely with
+        clients anywhere.
+      </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/projects/">See my work</a>
-        <a class="btn btn-secondary" href="/services/">What I offer</a>
-        <a class="btn btn-secondary" href="/connect/">Start a project</a>
+        <a class="btn btn-primary" href="/connect/">Start a project</a>
+        <a class="btn btn-secondary" href="/projects/">See my work</a>
       </div>
     </section>
 
@@ -35,10 +64,6 @@ const projects = (await getCollection("projects"))
           <h2>Selected work</h2>
           <a class="link" href="/projects/">All projects →</a>
         </div>
-        <p class="muted" style="margin:0 0 var(--space-6)">
-          Real systems, built for real constraints — bad internet, tight budgets, no room for downtime.
-        </p>
-        </div>
         <div class="grid grid-2">
           {projects.map((p) => (
             <ProjectCard project={p} />
@@ -47,6 +72,39 @@ const projects = (await getCollection("projects"))
       </section>
     )
   }
+
+  {
+    services.length > 0 && (
+      <section class="container section">
+        <div class="meta-row" style="justify-content:space-between;margin-bottom:var(--space-6)">
+          <h2>Services</h2>
+          <a class="link" href="/services/">All services →</a>
+        </div>
+        <p class="muted" style="margin:0 0 var(--space-6)">
+          Web apps, PWAs, websites, desktop tools and browser extensions — from
+          first sketch to launch.
+        </p>
+        <div class="grid grid-2">
+          {services.map((s) => (
+            <ServiceCard service={s} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container section">
+    <h2>How we'll work</h2>
+    <div class="grid grid-2" style="margin-top:var(--space-4)">
+      {steps.map((st) => (
+        <div class="card">
+          <p class="eyebrow">{st.step}</p>
+          <h3>{st.title}</h3>
+          <p class="muted" style="margin:8px 0 0">{st.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
 
   {
     posts.length > 0 && (
@@ -63,4 +121,21 @@ const projects = (await getCollection("projects"))
       </section>
     )
   }
+
+  <section class="container section">
+    <div class="callout">
+      <p class="eyebrow">Contact</p>
+      <h2 style="margin-top:8px">Have something in mind?</h2>
+      <p class="muted" style="margin-top:var(--space-3)">
+        Tell me what you're running and where it struggles — I'll tell you
+        honestly what makes sense to build.
+      </p>
+      <p style="margin-top:16px">
+        <a class="btn btn-primary" href="/connect/">Start a project</a>
+        <a class="btn btn-secondary" href={`mailto:${profile.contact.email}`}>
+          {profile.contact.email}
+        </a>
+      </p>
+    </div>
+  </section>
 </Base>

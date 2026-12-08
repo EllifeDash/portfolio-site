@@ -5,14 +5,10 @@ export const SITE = {
 };
 
 export const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/about/", label: "About" },
+  { href: "/projects/", label: "Work" },
   { href: "/services/", label: "Services" },
-  { href: "/experience/", label: "Experience" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/blog/", label: "Blog" },
-  { href: "/connect/", label: "Connect" },
-  { href: "/one-view/", label: "One View" },
+  { href: "/blog/", label: "Writing" },
+  { href: "/about/", label: "About" },
 ];
 
 export const FOOTER_LINKS = [
@@ -20,4 +16,5 @@ export const FOOTER_LINKS = [
   { href: "/now/", label: "Now" },
   { href: "/ideas/", label: "Ideas" },
   { href: "/friends/", label: "Friends" },
+  { href: "/one-view/", label: "One View" },
 ];

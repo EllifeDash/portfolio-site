@@ -55,13 +55,13 @@
   --surface-hover: #292521;
   --text: #f3efe8;
   --text-secondary: #a0968b;
-  --primary: #5b6bff;
-  --primary-ink: #ffffff;
+  --primary: #7d8cff;
+  --primary-ink: #161412;
   --secondary: #8fae93;
   --border: rgba(255, 255, 255, 0.08);
   --divider: rgba(255, 255, 255, 0.06);
   --shadow: rgba(0, 0, 0, 0.35);
-  --selection: #5b6bff33;
+  --selection: #7d8cff33;
   color-scheme: dark;
 }
 
@@ -344,21 +344,6 @@ a.link {
   transform: translateX(4px);
 }
 
-.map-placeholder {
-  margin-top: var(--space-4);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-md);
-  min-height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: var(--space-4);
-  color: var(--text-secondary);
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  background: var(--surface-hover);
-}
 .grid {
   display: grid;
   gap: var(--space-5);
@@ -568,6 +553,20 @@ a.link {
 .nav-links a[aria-current="page"] {
   color: var(--text);
 }
+.nav-links a.nav-cta {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--primary-ink);
+  transition: transform var(--dur) var(--ease);
+}
+.nav-links a.nav-cta:hover,
+.nav-links a.nav-cta[aria-current="page"] {
+  color: var(--primary-ink);
+  transform: translateY(-1px);
+}
 .nav-toggle {
   display: none;
   background: none;
@@ -633,25 +632,42 @@ a.link {
 
 .social-links {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.social-row {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 .social-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
   border-radius: 50%;
   border: 1px solid var(--border);
   color: var(--text-secondary);
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
     background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.social-icon:hover {
+.social-icon-primary {
+  width: 44px;
+  height: 44px;
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 24%, transparent);
+}
+.social-icon-secondary {
+  width: 32px;
+  height: 32px;
+  opacity: 0.78;
+}
+.social-icon:hover,
+.social-icon:focus-visible {
   color: var(--primary-ink);
   background: var(--primary);
   border-color: var(--primary);
+  opacity: 1;
   transform: translateY(-2px);
 }
 

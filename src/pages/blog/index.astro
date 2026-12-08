@@ -17,16 +17,16 @@ const posts = (await getCollection("blog", (p) => !p.data.draft)).sort((a, b) =>
 ---
 
 <Base
-  title="Blog"
-  description="Writing on offline-first architecture, software ownership, and building reliable software, by Abdullah Tayyab — full-stack developer in Punjab, Pakistan."
+  title="Writing"
+  description="Writing by Abdullah Tayyab on reliable software, software ownership, and building apps that work in the real world — full-stack developer in Punjab, Pakistan."
 >
   <section class="container section">
     <p class="eyebrow">Blog</p>
     <h1>Writing</h1>
     <p class="lede" style="max-width:60ch">
-      Offline-first architecture, software ownership, and the reliability habits I picked up from
-      five years running systems where downtime had a real cost. Written from Pakistan, for people
-      building where the network is never guaranteed.
+      Reliable software, software ownership, and the habits I picked up from
+      five years running systems where downtime had a real cost — written from
+      Pakistan, for people building anywhere.
     </p>
 
     {

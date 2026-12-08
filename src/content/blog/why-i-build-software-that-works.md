@@ -47,7 +47,7 @@ This is what I call building for the actual environment, not the ideal one. Most
 
 **Nankana Home Care** is a three-tier platform I built for a local home care service. It includes a public-facing booking site, an offline-first PWA that allows medical assistants to record patient data in Urdu without internet, and a secure admin portal for staff management. It is in production at [nankana-home-care](https://ellifedash.github.io/nankana-home-care/).
 
-**CMS Extension** is a Chrome extension I built for internal use at work. It sits on top of the internal case-management system I operate daily and adds SLA deadline tracking, suspicious record-change detection, and desktop alerts for overdue cases. It has zero external dependencies and runs entirely in the browser. This one does not have a public repo, but it is the most direct expression of what I believe software should do: solve a real problem, stay out of the way, and never crash.
+**Internal extension work** includes a Chrome extension I built for the case-management system I operate daily. It adds SLA deadline tracking, record-change detection, and desktop alerts for overdue cases. It has zero external dependencies and runs entirely in the browser. This one does not have a public repo, but it is the most direct expression of what I believe software should do: solve a real problem, stay out of the way, and never crash.
 
 These are not portfolio pieces designed to impress interviewers. They are tools built for people I know, in a city I live in, for problems I have watched go unsolved.
 

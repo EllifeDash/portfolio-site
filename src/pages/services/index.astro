@@ -63,10 +63,10 @@ const serviceLd = {
   name: profile.name,
   url: new URL("/services", SITE.domain).href,
   description:
-    "Offline-first web development services — web applications (MERN), progressive web apps, Astro & React websites, Electron desktop apps, Chrome extensions, and automation.",
+    "Web development services — web applications, progressive web apps, Astro & React websites, Electron desktop apps, Chrome extensions, and automation.",
   email: `mailto:${profile.contact.email}`,
   areaServed: "PK",
-  image: new URL("/og.svg", SITE.domain).href,
+  image: new URL("/og.png", SITE.domain).href,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Web development services",
@@ -85,7 +85,7 @@ const serviceLd = {
 
 <Base
   title="Services"
-  description="Web development services by Abdullah Tayyab — offline-first web apps (MERN), PWAs, Astro & React websites, Electron desktop apps, Chrome extensions, and automation, built for Pakistan's real internet conditions."
+  description="Web development services by Abdullah Tayyab — web apps, PWAs, Astro & React websites, Electron desktop apps, Chrome extensions, and automation."
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceLd)} />
 

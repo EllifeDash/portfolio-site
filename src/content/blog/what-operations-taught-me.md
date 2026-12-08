@@ -24,7 +24,7 @@ When something goes wrong — and it will — the question is never "did it fail
 
 That's not a nice-to-have. In an environment where records have to be defensible, an entry that changed without leaving a trace is a problem bigger than the original error, because now you can't reconstruct what happened. The timeline is the feature.
 
-That's why change tracking is a core feature of the [CMS Extension](/projects/cms-extension/) I built, not an afterthought. When a record's classification changes, the system records the before, the after, and the timestamp. Accountability isn't documentation you add later — it's something the schema has to make possible from day one.
+That's why change tracking is a core feature of the internal extension I built, not an afterthought. When a record's classification changes, the system records the before, the after, and the timestamp. Accountability isn't documentation you add later — it's something the schema has to make possible from day one.
 
 ## The failures that actually cost you
 
@@ -53,7 +53,7 @@ This is the single biggest lesson I carried into my own development work: **soft
 
 When I started building my own products, I expected the hard part to be the technical work. It isn't. Building an internal system for operators who already know the job and will tell you exactly what broke is, in some ways, easier than building something new from scratch.
 
-That's what I wanted. Aafiyat, the [Nankana Home Care](/projects/nankana-home-care/) tools, the CMS Extension — they're all shaped by the same question I learned to ask on the job: *what happens when this fails, and who deals with the consequences?*
+That's what I wanted. Aafiyat and the [Nankana Home Care](/projects/nankana-home-care/) tools are all shaped by the same question I learned to ask on the job: *what happens when this fails, and who deals with the consequences?*
 
 ---
 

@@ -6,12 +6,11 @@ const exp = [...profile.experience].sort(
   (a, b) => new Date(b.startDate).valueOf() - new Date(a.startDate).valueOf()
 );
 const certCount = profile.certifications.inProgress.length;
-const eduCount = profile.education.length;
 ---
 
 <Reading
   title="Experience"
-  description={`Professional experience of ${profile.name}`}
+  description={`Professional experience of ${profile.name} — five-plus years operating mission-critical systems, now building software for clients anywhere.`}
 >
   <p class="eyebrow">Experience</p>
   <h1>Professional experience</h1>
@@ -33,30 +32,6 @@ const eduCount = profile.education.length;
           <ul class="muted" style="margin-top:var(--space-3)">
             {e.highlights.map((h) => (
               <li>{h}</li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
-  </div>
-
-  <hr class="divider" />
-
-  <h2>Education</h2>
-  <div class="grid grid-2">
-    {
-      profile.education.map((ed) => (
-        <div class="card">
-          <h3>{ed.degree}</h3>
-          <p class="muted">{ed.field}</p>
-          <p class="org" style="margin-top:6px">
-            {ed.institution}
-            {ed.location ? ` · ${ed.location}` : ""}
-            {ed.year ? ` · ${ed.year}` : ""}
-          </p>
-          <ul class="muted" style="margin-top:var(--space-3)">
-            {ed.details.map((d) => (
-              <li>{d}</li>
             ))}
           </ul>
         </div>
@@ -88,7 +63,6 @@ const eduCount = profile.education.length;
       <ul class="aside-list">
         <li><strong>Current:</strong> {exp[0].organization}</li>
         <li><strong>Since:</strong> {exp[0].period.split(" - ")[0]}</li>
-        <li><strong>Education:</strong> {eduCount} entries</li>
         <li><strong>Certs:</strong> {certCount} in progress</li>
         <li><strong>Languages:</strong> {profile.languages.length}</li>
       </ul>

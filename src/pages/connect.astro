@@ -7,14 +7,17 @@ const waLink = `https://wa.me/${profile.contact.phone[0].replace(/\D/g, "")}`;
 const emailSubject = "Hello Abdullah";
 ---
 
-<Base title="Connect" description={`Connect with ${profile.name}`}>
+<Base
+  title="Connect"
+  description={`Start a software project with ${profile.name} — web apps, desktop tools and browser extensions, built remotely from first sketch to launch.`}
+>
   <section class="container section">
     <p class="eyebrow">Connect</p>
     <h1>Let's talk</h1>
     <p class="lede" style="max-width:60ch">
-      I take on freelance work, collaborations, and conversations about offline-first
-      software, clinic systems, or government tech. Email or WhatsApp gets the fastest
-      reply.
+      I take on freelance work, collaborations, and conversations about software
+      projects — web apps, desktop tools and browser extensions. Email or
+      WhatsApp gets the fastest reply.
     </p>
     <p class="muted" style="margin-top:var(--space-3)">
       Not sure what you need? See <a class="link" href="/services/">what I build</a> first.
@@ -48,13 +51,9 @@ const emailSubject = "Hello Abdullah";
       <div>
         <h2>Find me</h2>
         <p class="muted" style="margin-top:var(--space-3)">{profile.location}</p>
-        <div
-          class="map-placeholder"
-          role="img"
-          aria-label="Map location placeholder"
-        >
-          <span>Google Map embed coming soon</span>
-        </div>
+        <p class="muted" style="margin-top:var(--space-3)">
+          Afternoons here (PKT, UTC+5) overlap with UK and European mornings.
+        </p>
       </div>
       <div>
         <h2>Elsewhere</h2>
@@ -67,7 +66,7 @@ const emailSubject = "Hello Abdullah";
           <a class="link" href="https://about.me/abdullahtayyab" rel="me" target="_blank">About.me</a>
           &nbsp;·&nbsp;
           <a class="link" href="/blog/">blog</a> — notes on
-          offline-first software and building for local needs.
+          building software that works in the real world.
         </p>
       <p style="margin-top:var(--space-4)">
         <a
@@ -79,10 +78,7 @@ const emailSubject = "Hello Abdullah";
           Add me as a Preferred Source on Google
         </a>
       </p>
-      <p style="margin-top:var(--space-4)">
-        <a class="btn btn-secondary" href="/assets/Abdullah-Tayyab-Resume_2026.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-        <a class="btn btn-secondary" href="/assets/resume_.docx" target="_blank" rel="noopener">Download CV (DOCX)</a>
-      </p>
+      </div>
     </div>
   </section>
 </Base>

@@ -12,8 +12,8 @@ interface Props {
 
   const {
     title,
-    description = "Full-Stack Developer specializing in offline-first web apps & PWAs. 5+ years mission-critical systems experience.",
-    image = "/og.svg",
+    description = "I build web apps, desktop tools and browser extensions from first sketch to launch — working remotely with clients anywhere.",
+    image = "/og.png",
   } = Astro.props;
 
   const pageTitle = title ? `${title} — ${SITE.shortName}` : SITE.name;
@@ -49,10 +49,6 @@ const personLd = {
   },
   sameAs,
   knowsAbout: [...profile.skills.technical, ...profile.interests],
-  alumniOf: profile.education.map((e) => ({
-    "@type": "CollegeOrUniversity",
-    name: e.institution,
-  })),
 };
 ---
 
@@ -169,6 +165,15 @@ const personLd = {
               </a>
             ))
           }
+          <a
+            class="nav-cta"
+            href="/connect/"
+            aria-current={
+              Astro.url.pathname.startsWith("/connect/") ? "page" : undefined
+            }
+          >
+            Start a project
+          </a>
           <button class="theme-toggle" aria-label="Toggle theme" data-theme-toggle>
             <span data-theme-icon>◐</span>
           </button>
