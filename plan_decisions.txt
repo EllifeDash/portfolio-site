@@ -1,0 +1,59 @@
+Redesign brief: abdullahtayyab.dev
+
+This replaces the earlier redesign plan.
+
+Goal
+
+Get remote, preferably foreign, clients to start a conversation.
+
+Abdullah is a software developer, not a medical or clinic specialist. Projects are evidence of skill, not a choice of industry.
+
+Rules
+Do not invent metrics, testimonials, clients or experience. If a fact is missing, leave the section out and list it in your report. No visible placeholders.
+Keep the existing stack and all existing URLs.
+Work one phase at a time. Show the result and wait for approval before the next.
+Phase 1: Fixes
+Replace og.svg with a 1200×630 PNG and update the Open Graph and Twitter tags.
+Remove "Google Map embed coming soon" from Connect.
+Services FAQ: remove "I've built for clients across time zones" unless Abdullah confirms it is true.
+Footer and Connect: keep GitHub, LinkedIn, X and email. Give every icon link an accessible label.
+Switch to hello@abdullahtayyab.dev only after Abdullah confirms the mailbox receives mail.
+Move CV downloads from Connect to About. Rename resume_.docx to match the PDF's naming and update links.
+Phase 2: Message and navigation
+
+Navigation: Work, Services, Writing, About, and a Start a project button. Link Experience from About. Move Now, Ideas, Friends and One View to the footer.
+
+Hero (replaces all current intro text):
+
+I build software that works in the real world. I'm Abdullah, a software developer. I build web apps, desktop tools and browser extensions from first sketch to launch, working remotely with clients anywhere.
+
+Primary button: Start a project. Secondary: See my work.
+
+Homepage order: hero, selected work, services, how we'll work, writing, contact.
+
+Wording elsewhere
+
+Update page titles and meta descriptions to match the hero.
+Services: drop "built for Pakistan's real internet conditions".
+Connect: invite software projects generally, not "clinic systems, or government tech".
+Present offline-first as one strength, not the whole identity. Do not lead with MERN.
+Connect: state that afternoons in Pakistan (PKT, UTC+5) overlap with UK and European mornings.
+Phase 3: Work and case studies
+Each project: screenshot, one-line problem, what was built, result (only if known), stack, live link if one exists.
+Aafiyat summary: "A licensed desktop product built end to end: multi-user access over a local network, role permissions, billing, automated backups and a customer web portal." Check each item against the code.
+Screenshots must use dummy data only.
+CMS extension: do not expand it. Ask Abdullah whether he has permission to publish it; flag the wording about evasion and altered records.
+Phase 4: Visual design
+Sans-serif for headings and interface. Serif only in articles, if at all.
+Off-white, deep ink, one strong accent used for actions and active states.
+A real portrait in the hero if supplied. No permanent sidebar.
+Large project rows with images instead of identical cards.
+No gradients, glass effects, blobs, scroll progress bar or staggered entrances. Subtle hover and button feedback only, respecting prefers-reduced-motion.
+Checks for every phase
+Works at 360px width, by keyboard, and in both light and dark themes.
+Text contrast meets WCAG AA.
+Images are compressed, correctly sized and lazy-loaded below the first screen.
+Test on a throttled mobile connection. Report page weight before and after.
+Not now
+
+Ads, email opt-in, lead magnet.
