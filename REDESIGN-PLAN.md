@@ -3,15 +3,15 @@
 > **Source of truth:** `plan_decisions.txt` (the brief). This file tracks execution status only.
 > **Live document:** updated at the end of every phase and whenever a decision or asset lands.
 >
-> **Last updated:** 2026-12-08 · **Current phase:** Phase 2 complete — ⏸️ awaiting approval to start Phase 3
+> **Last updated:** 2026-12-09 · **Current phase:** Phase 3 in progress (prep only) — ⏳ blocked on screenshots and decisions
 
 ## Overall status
 
 | Phase | Scope | Status |
 |---|---|---|
 | Phase 1 | Fixes | ✅ Complete (2026-12-08) |
-| Phase 2 | Message and navigation | ✅ **Complete (2026-12-08)** — awaiting approval |
-| Phase 3 | Work and case studies | ⬜ Not started (blocked on screenshots) |
+| Phase 2 | Message and navigation | ✅ **Approved (2026-12-09)** |
+| Phase 3 | Work and case studies | 🟡 In progress — prep done, blocked on screenshots |
 | Phase 4 | Visual design | ⬜ Not started (blocked on portrait) |
 | — | Ads / email opt-in / lead magnet | 🚫 Out of scope ("Not now") |
 
@@ -73,13 +73,17 @@ Wording elsewhere:
 - Same "offline-first software, clinic systems, or government tech" boilerplate also existed on Now, Friends, Ideas — updated to the general invite for consistency.
 - About lede generalized (removed clinic/field/government industry list); blog index lede/description no longer lead with offline-first.
 
-## Phase 3: Work and case studies — ⬜ not started
+## Phase 3: Work and case studies — 🟡 in progress (prep)
 
+- [x] Verified the Aafiyat checklist against the code (brief line 43): licensed desktop product, LAN multi-user, role permissions, billing, automated backups, patient portal — all confirmed. Portal is LAN-hosted, not a public internet portal.
+- [x] Drafted page structure, copy skeleton, screenshot spec and implementation plan → `PHASE-3-DRAFT.md`
+- [x] Full asset directions for screenshots, OG card and portrait → `ASSET-SPEC.md`
 - [ ] Each project: screenshot, one-line problem, what was built, result (only if known), stack, live link if one exists
-- [ ] Aafiyat summary per brief line 43 — **verify each item against the code** before publishing: multi-user over local network, role permissions, billing, automated backups, customer web portal
 - [ ] Screenshots use dummy data only
 - [ ] CMS extension: do not expand; **ask Abdullah for permission to publish**; flag the wording about evasion and altered records
-- [ ] ⛔ Blocked on: Aafiyat + Nankana screenshots (dummy data) from Abdullah
+- [ ] ⛔ Blocked on: Aafiyat + Nankana screenshots (dummy data) from Abdullah, plus the six answers in `PHASE-3-DRAFT.md` §6
+
+*Prep scope: read-only inspection of the Aafiyat, MediAssist-Pro and nhc-admin-portal repos. No site pages changed.*
 
 ## Phase 4: Visual design — ⬜ not started
 
@@ -136,5 +140,7 @@ Run on the final build of **each** phase; record results here.
 
 ## Changelog
 
+- **2026-12-09 (Asset spec)** — Added `ASSET-SPEC.md`: screenshot capture rules, sizes and formats, the 1200×630 OG card direction, and portrait framing/lighting/crops. `PHASE-3-DRAFT.md` §4 now points to it.
+- **2026-12-09 (Phase 3 prep)** — Phase 2 approved. Verified all six Aafiyat claims against the product code (portal is LAN-hosted, not a public internet portal; no measured results exist). Drafted page structure, copy skeleton, screenshot spec and implementation plan in `PHASE-3-DRAFT.md`. No site pages changed; Phase 3 blocked on six screenshots and the decisions in §6.
 - **2026-12-08 (Phase 2)** — Navigation rebuilt (Work/Services/Writing/About + Start-a-project CTA, Now/Ideas/Friends/One View in footer); hero replaced with approved copy; homepage reordered to hero → work → services → process → writing → contact; titles/meta/wording aligned (Pakistan clause dropped, clinic/government invite generalized, no MERN lead). Scope note: same boilerplate also updated on Now/Friends/Ideas; About lede + blog index copy generalized. All 7 gates pass; page weight −1.6 KB. Awaiting approval for Phase 3.
 - **2026-12-08** — Phase 1 complete: all brief items + 2 gate-driven fixes (dark-theme contrast, image lazy-loading) + missing timezone line. All 7 gates pass. Docs created (`README.md`, `AGENTS.md`, this file). Awaiting approval for Phase 2.
