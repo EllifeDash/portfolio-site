@@ -3,7 +3,7 @@
 > **Source of truth:** `plan_decisions.txt` (the brief). This file tracks execution status only.
 > **Live document:** updated at the end of every phase and whenever a decision or asset lands.
 >
-> **Last updated:** 2026-12-09 · **Current phase:** Phase 3 in progress (prep only) — ⏳ blocked on screenshots and decisions
+> **Last updated:** 2026-12-19 · **Current phase:** Phase 3 in progress (prep only) — ⏳ blocked on screenshots and decisions
 
 ## Overall status
 
@@ -78,6 +78,7 @@ Wording elsewhere:
 - [x] Verified the Aafiyat checklist against the code (brief line 43): licensed desktop product, LAN multi-user, role permissions, billing, automated backups, patient portal — all confirmed. Portal is LAN-hosted, not a public internet portal.
 - [x] Drafted page structure, copy skeleton, screenshot spec and implementation plan → `PHASE-3-DRAFT.md`
 - [x] Full asset directions for screenshots, OG card and portrait → `ASSET-SPEC.md`
+- [x] Publish-ready copy for Aafiyat + Nankana (frontmatter, problem, what I built, stack, link; no unsupported results) → `PHASE-3-COPY.md`
 - [ ] Each project: screenshot, one-line problem, what was built, result (only if known), stack, live link if one exists
 - [ ] Screenshots use dummy data only
 - [ ] CMS extension: do not expand; **ask Abdullah for permission to publish**; flag the wording about evasion and altered records
@@ -140,6 +141,7 @@ Run on the final build of **each** phase; record results here.
 
 ## Changelog
 
+- **2026-12-19 (Phase 3 copy)** — Drafted publish-ready copy for Aafiyat and Nankana in `PHASE-3-COPY.md` using verified facts only: problem, what I built, stack, link; no result sections (no measured results). Flags: dropped unsupported Nankana claims (Supabase PWA sync, n8n), added blood-donor portal, Aafiyat link to HTTPS. Live pages untouched.
 - **2026-12-09 (Asset spec)** — Added `ASSET-SPEC.md`: screenshot capture rules, sizes and formats, the 1200×630 OG card direction, and portrait framing/lighting/crops. `PHASE-3-DRAFT.md` §4 now points to it.
 - **2026-12-09 (Phase 3 prep)** — Phase 2 approved. Verified all six Aafiyat claims against the product code (portal is LAN-hosted, not a public internet portal; no measured results exist). Drafted page structure, copy skeleton, screenshot spec and implementation plan in `PHASE-3-DRAFT.md`. No site pages changed; Phase 3 blocked on six screenshots and the decisions in §6.
 - **2026-12-08 (Phase 2)** — Navigation rebuilt (Work/Services/Writing/About + Start-a-project CTA, Now/Ideas/Friends/One View in footer); hero replaced with approved copy; homepage reordered to hero → work → services → process → writing → contact; titles/meta/wording aligned (Pakistan clause dropped, clinic/government invite generalized, no MERN lead). Scope note: same boilerplate also updated on Now/Friends/Ideas; About lede + blog index copy generalized. All 7 gates pass; page weight −1.6 KB. Awaiting approval for Phase 3.
