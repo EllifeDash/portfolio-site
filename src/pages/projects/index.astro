@@ -3,21 +3,21 @@ import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import ProjectCard from "../../components/ProjectCard.astro";
 
-const projects = (await getCollection("projects"))
-  .filter((p) => p.id !== "cms-extension")
-  .sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order
+);
 ---
 
 <Base
   title="Work"
-  description="Selected work by Abdullah Tayyab — short case studies of web apps, desktop tools and browser extensions: the problem, the build, and what it solved."
+  description="Selected work by Abdullah Tayyab — case studies of web apps, desktop tools and browser extensions: the problem, what was built, and the stack."
 >
   <section class="container section">
     <p class="eyebrow">Projects</p>
     <h1>Selected work</h1>
     <p class="lede" style="max-width:60ch">
-      Each project below is a short case study — the problem, the approach, and what it
-      actually solved.
+      Each project below is a short case study — the problem, what was built, and
+      the stack behind it.
     </p>
 
     <div class="grid grid-2" style="margin-top:var(--space-7)">

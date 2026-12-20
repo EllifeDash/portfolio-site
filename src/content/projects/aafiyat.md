@@ -1,43 +1,57 @@
 ---
 title: "Aafiyat — Offline-First Patient Management"
-summary: "A desktop patient-management system for private clinics in Pakistan — consultations, prescriptions, billing, and scheduling that keep running with no internet at all."
+summary: "A licensed Windows desktop patient-management system for private clinics: multi-user access over the local network, role permissions, billing, automated backups and a patient portal, all working offline."
 role: "Solo Full-Stack Developer"
 status: "released"
 stack: ["Node.js", "Express", "SQLite", "Supabase", "Electron", "Tailwind CSS"]
-liveUrl: "http://aafiyat.netlify.app/"
+liveUrl: "https://aafiyat.netlify.app/"
+image: "/assets/aafiyat-cover.webp"
+imageAlt: "Aafiyat sign-in screen with email and password fields"
+imageWidth: 1355
+imageHeight: 584
+operatingSystem: "Windows"
 order: 1
 ---
 
-## Problem
+## The problem
 
-Private clinics across Pakistan run on paper and memory. Most have unreliable or no
-internet, no budget for cloud subscriptions, and strict patient-privacy expectations.
-They needed software that works the moment the doctor opens the laptop — no login
-spinner, no "connection lost" mid-consultation.
+Clinic records, prescriptions, billing and appointments must keep working on the clinic's own machines when the internet goes down.
 
-## My approach
+## What I built
 
-I designed Aafiyat as an **offline-first desktop app**. Local SQLite is the source of
-truth; the doctor never waits on a network. A thin Supabase layer handles optional
-backup and multi-device sync *when* connectivity exists, but the core workflow never
-blocks on it.
+Aafiyat is a Windows desktop patient-management system that runs locally on the clinic's computer and serves the whole team over the local network.
 
-## Workflow
+- **Offline core.** A Node.js and Express API with a local SQLite database, packaged
+  as an Electron desktop app. Core screens read and write locally and do not depend
+  on an internet connection.
+- **Clinical workflow and billing.** Patient profiles with document uploads,
+  appointments, SOAP consultations with vitals, prescriptions with A4 print layouts,
+  and a medicine catalog; itemized invoices with multiple payment methods, CSV
+  exports and dashboard revenue charts.
+- **Roles and access.** Session login with role permissions for admin, doctor and
+  receptionist (plus pharmacist and lab-technician roles in the pharmacy and lab
+  editions), lockout after failed login attempts, and an audit trail.
+- **Backups.** Startup and scheduled daily backups with integrity verification,
+  retention and restore.
+- **Patient portal.** A web portal served from the clinic's own machine where
+  patients can view appointments, prescriptions, invoices, documents and released
+  lab results.
+- **Licensing and Pro cloud backup.** A 7-day trial and signed license keys,
+  managed through a separate owner console with key generation and an issued-keys
+  ledger. Pro adds cloud backup: the latest local backup is uploaded to Supabase
+  Storage and verified.
 
-1. **Model the clinic, not the database.** I started from the consultation itself —
-   chief complaint → history → SOAP note → prescription → billing — and let the data
-   model follow that, not the other way around.
-2. **Electron shell + Express API.** A local Express server talks to SQLite; the
-   Electron window is just a fast SPA. No server to deploy, no ports to manage.
-3. **SOAP-first notes.** Structured templates keep notes consistent and billable,
-   while free-text fields preserve the doctor's judgment.
-4. **Graceful sync.** Supabase sync runs in the background; conflicts are flagged, not
-   silently overwritten.
+**Engineering decision:** Paid invoices stay immutable; corrections go through an
+explicit reversal path.
 
-## Outcome
+*Screenshots use demo data; patient names and other identifying details are blurred.*
 
-Aafiyat gives a small clinic a complete record system that survives power cuts and
-patchy 4G. Prescriptions, billing, and appointment history live in one place, and the
-doctor owns their data locally.
+<figure class="figure project-shot">
+  <img src="/assets/aafiyat-prescription.webp" alt="Aafiyat prescription view with a medicine table listing dosage, frequency and duration">
+  <figcaption>Prescription view with a printable medicine table.</figcaption>
+</figure>
 
-> The real feature isn't the UI — it's that the software is *there* when the network isn't.
+<figure class="figure project-shot">
+  <img src="/assets/aafiyat-billing.webp" alt="Aafiyat billing screen with an invoice list, payment statuses and daily revenue totals">
+  <figcaption>Billing and invoices with payment status and daily totals.</figcaption>
+</figure>

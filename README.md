@@ -40,11 +40,12 @@ src/
                         # now, ideas, friends, one-view, 404
   components/           # SocialLinks, PostCard, ProjectCard, ServiceCard, Reading, Callout, Figure
   styles/global.css     # design tokens + all component styles
+  assets/               # unpublished image masters (OG card, hero portrait)
 api/comments.js         # comments endpoint (Upstash Redis / memory fallback)
 public/
   admin/                # Decap CMS
-  og.png                # 1200×630 social card (temporary placeholder)
-  assets/               # images, CV (Abdullah-Tayyab-Resume_2026.pdf/.docx)
+  og.png                # 1200×630 social card (final branded card)
+  assets/               # images, CV (Abdullah-Tayyab-Resume_2026.pdf/.docx), portrait-hero-{1200,600}.webp
 ```
 
 ## Content editing
@@ -54,7 +55,7 @@ public/
 - **Services:** `src/content/services/*.md`.
 - **Personal info (email, socials, experience):** `src/data/profile.ts`.
 
-Images referenced in markdown get `loading="lazy" decoding="async"` and `width`/`height` automatically at build time by the `rehypeImageAttrs` plugin in `astro.config.mjs` — no manual attributes needed.
+Images referenced in markdown get `loading="lazy" decoding="async"` and `width`/`height` automatically at build time by the `rehypeImageAttrs` plugin in `astro.config.mjs` — no manual attributes needed. `.prose img { height: auto }` must stay in `global.css` so those attributes don't stretch images; long inline code is kept inside the column with `overflow-wrap: anywhere`.
 
 ## Deployment
 

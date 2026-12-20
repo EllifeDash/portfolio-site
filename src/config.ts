@@ -1,6 +1,7 @@
 export const SITE = {
   name: "Abdullah Tayyab | Full-Stack Developer",
-  shortName: "Abdullah",
+  shortName: "Abdullah Tayyab",
+  brandName: "Abdullah",
   domain: "https://abdullahtayyab.dev",
 };
 

@@ -27,7 +27,7 @@ Hero (replaces all current intro text):
 
 I build software that works in the real world. I'm Abdullah, a software developer. I build web apps, desktop tools and browser extensions from first sketch to launch, working remotely with clients anywhere.
 
-Primary button: Start a project. Secondary: See my work.
+Primary button: Start a project. Secondary: Explore my work.
 
 Homepage order: hero, selected work, services, how we'll work, writing, contact.
 

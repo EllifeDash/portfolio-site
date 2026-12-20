@@ -1,42 +1,54 @@
 ---
-title: "Nankana Home Care — A Three-Tier Healthcare Ecosystem"
-summary: "A brochure site, an offline-first PWA for field medical assistants, and a secure admin portal — three tools, one healthcare network, built for a rural district with patchy signal."
+title: "Nankana Home Care — Three Apps for One Home Care Service"
+summary: "A public booking site with a blood-donor portal, an offline-first PWA for field medical assistants, and a secure staff admin portal — three apps sharing one Supabase backend."
 role: "Full-Stack Developer"
 status: "live"
-stack: ["Vanilla JS", "Supabase", "PWA", "GitHub Pages", "n8n"]
+stack: ["Vanilla JS", "Supabase", "PWA", "IndexedDB", "GitHub Pages"]
 liveUrl: "https://ellifedash.github.io/nankana-home-care/"
+image: "/assets/nankana-site.webp"
+imageAlt: "Nankana Home Care public website hero with the booking call to action"
+imageWidth: 1540
+imageHeight: 700
+operatingSystem: "Web"
 order: 2
 ---
 
-## Problem
+## The problem
 
-Home healthcare in a rural district means coordinators, medical assistants in the
-field, and patients' families — all needing different things from the same service. No
-single website could serve a brochure viewer, a field worker with no signal, and an
-admin managing assignments, all at once.
+A home-care service needed one system for three audiences: families booking visits,
+field medical assistants working without signal, and coordinators managing staff
+accounts.
 
-## My approach
+## What I built
 
-I split the system into **three tiers**, each with the right level of technology:
+Three apps for one home-care service, all built on the same Supabase backend for
+bookings, patients, visits, services and staff accounts.
 
-- **Public site** — a quiet, fast brochure on GitHub Pages for families to learn and
-  book.
-- **MediAssist Pro (PWA)** — an offline-first app for medical assistants to record
-  visits in the field, syncing when they regain signal.
-- **Admin portal** — secure, with magic-link onboarding for coordinators.
+- **Public site and booking.** A single-page brochure site presenting services, with
+  an appointment form that writes bookings directly to Supabase.
+- **Volunteer blood-donation portal.** A standalone page with a phone check for
+  existing donors, donor registration, and emergency donor matching by blood group
+  with WhatsApp contact links.
+- **MediAssist Pro.** An installable offline-first PWA for medical assistants.
+  Patient profiles, visit history, services and charges, and document and photo
+  uploads work offline from IndexedDB, and printable receipts are generated on the
+  device. Visits saved without a connection queue locally and sync to Supabase when
+  the device reconnects.
+- **Admin portal.** A secure staff dashboard to invite medical assistants by email,
+  view accounts and session status, send passwordless magic-link logins, and remove
+  accounts.
 
-## Workflow
+**Engineering decision:** Privileged staff-management calls run through a Supabase
+Edge Function that holds the service-role key server-side, never in the browser.
 
-1. **Map the three audiences before writing a line of code.** Each got its own surface, built for how it would actually be used.
-2. **n8n for automation** — booking notifications and assistant assignment run as
-   workflows, not bespoke backend code.
-3. **PWA for the field** — service workers and local storage keep MediAssist usable
-   offline; Supabase replicates when online.
-4. **Zero-friction admin access** — magic links remove password friction for
-   non-technical coordinators.
+*Screenshots use demo data; patient names and phone numbers are blurred.*
 
-## Outcome
+<figure class="figure project-shot">
+  <img src="/assets/nankana-medassist-dashboard.webp" alt="MediAssist Pro dashboard with visit and revenue totals and a pending booking">
+  <figcaption>MediAssist Pro dashboard for field medical assistants.</figcaption>
+</figure>
 
-A complete, low-cost healthcare stack that meets each user where they are — a family
-with a browser, an assistant with a phone and no bars, and a coordinator who just needs
-it to work.
+<figure class="figure project-shot">
+  <img src="/assets/nankana-medassist-reports.webp" alt="MediAssist Pro monthly report with revenue, top services and a daily revenue chart">
+  <figcaption>Monthly summary with revenue, top services and a daily chart.</figcaption>
+</figure>

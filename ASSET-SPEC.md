@@ -1,5 +1,7 @@
 # Asset spec — screenshots, OG image, portrait
 
+> **Status 2026-12-10:** OG card and portrait delivered and installed (see notes in §2 and §3). The six project screenshots in §1 are still outstanding.
+
 Directions for every image the site needs. Send **originals**; I handle cropping,
 compression and WebP conversion. Nothing here needs design software except the OG
 image, which can be made in Figma or generated from this spec.
@@ -80,6 +82,8 @@ Do not send WhatsApp-compressed images, upscaled images, or screenshots of scree
 
 ## 2. OG image (social share card)
 
+> **Delivered 2026-12-10.** Supplied as `og-abdullah-tayyab.png` (1200×630, RGB, no alpha). Installed as `public/og.png` — currently **145.8 KB**, palette-encoded with dithering (PSNR 46.5 dB vs. source; visually identical at 100% and 600 px). The wordmark was updated from "Abdullah." to **"Abdullah Tayyab."** on 2026-12-10 at Abdullah's request. The supplied card includes the portrait, an eyebrow, three chips and a round badge, so it departs from the "no portrait, three lines" direction below — used as supplied. Master kept at `src/assets/og-abdullah-tayyab.png`.
+
 Replaces the temporary `public/og.png`. The tags in `Base.astro` are already fixed at
 **1200×630**, so this exact size is required.
 
@@ -121,6 +125,10 @@ Four blog posts keep their own thumbnails; this card is the site-wide default.
 ---
 
 ## 3. Portrait (Phase 4 hero)
+
+> **Delivered 2026-12-10.** `portrait_hero.png` — 1824×2280 PNG (4:5), transparent studio cutout, arms crossed, upper body, neutral expression. It departs from the brief below: no environmental background and a wider crop than head-and-shoulders. Checked composited on `#f6f4f1` (light) and `#161412` (dark): clean aliasing, no white edge halo. Master: `src/assets/portrait-hero.png`. **Shipped** as `public/assets/portrait-hero-1200.webp` (1200×1500, 109.7 KB) and `portrait-hero-600.webp` (600×750, 42.8 KB) via `srcset`; two-column hero ≥821 px, stacked below.
+>
+> **Treatment (2026-12-10):** bottom 20% fades out with a CSS mask; a static radial halo tinted from `--primary` sits behind the figure (approved exception to the no-gradients rule); width is fluid — `min(34vw, 440px)` desktop, `min(78vw, 340px)` stacked. `sizes` matches those widths so phones keep the 600w file.
 
 A real photograph of you. **Do not generate or AI-alter a portrait** — the whole point
 is trust.

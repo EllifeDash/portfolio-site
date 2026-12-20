@@ -96,6 +96,7 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       filter: (page) => !page.includes('/admin') && !page.includes('/one-view'),
+      // (cms-extension is unpublished and redirected — not in the collection or sitemap)
       serialize: (item) => ({
         ...item,
         priority: priorityFor(item.url),
@@ -104,6 +105,11 @@ export default defineConfig({
     }),
     mdx(),
   ],
+  redirects: {
+    // CMS extension is not published (no permission): keep the old URL alive
+    // without serving the case study. Excluded from the sitemap by not being a page.
+    '/projects/cms-extension': '/projects/',
+  },
   markdown: {
     rehypePlugins: [rehypeRaw, rehypeImageAttrs],
     shikiConfig: {

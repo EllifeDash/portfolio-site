@@ -27,6 +27,11 @@ const projects = defineCollection({
     stack: z.array(z.string()).default([]),
     liveUrl: z.string().optional(),
     repoUrl: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    imageWidth: z.number().optional(),
+    imageHeight: z.number().optional(),
+    operatingSystem: z.string().optional(),
     order: z.number().default(99),
   }),
 });
