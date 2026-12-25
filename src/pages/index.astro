@@ -3,7 +3,8 @@ import Base from "../layouts/Base.astro";
 import { profile } from "../data/profile";
 import { getCollection } from "astro:content";
 import PostCard from "../components/PostCard.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 
 const posts = (await getCollection("blog", (p) => !p.data.draft))
@@ -17,29 +18,6 @@ const projects = (await getCollection("projects"))
 const services = (await getCollection("services"))
   .filter((s) => s.data.group === "main")
   .sort((a, b) => a.data.order - b.data.order);
-
-const steps = [
-  {
-    step: "01",
-    title: "Discovery",
-    text: "Walk me through your actual workflow, your users, and the conditions they work in. I ask questions before I touch a line of code.",
-  },
-  {
-    step: "02",
-    title: "Build",
-    text: "Real code, local-first architecture, no fake demo screens. I build for the environment you actually run in.",
-  },
-  {
-    step: "03",
-    title: "Test in real conditions",
-    text: "Load-shedding, patchy 4G, older hardware — we verify the system holds up where it will actually be used.",
-  },
-  {
-    step: "04",
-    title: "Deploy & support",
-    text: "You own the code, the data stays yours, and I'm available after launch for fixes, tweaks, and improvements.",
-  },
-];
 ---
 
   <Base>
@@ -74,13 +52,13 @@ const steps = [
   {
     projects.length > 0 && (
       <section class="container section">
-        <div class="meta-row" style="justify-content:space-between;margin-bottom:var(--space-6)">
+        <div class="section-head">
           <h2>Selected work</h2>
           <a class="link" href="/projects/">All projects →</a>
         </div>
-        <div class="grid grid-2">
+        <div class="project-rows">
           {projects.map((p) => (
-            <ProjectCard project={p} />
+            <ProjectRow project={p} />
           ))}
         </div>
       </section>
@@ -90,15 +68,15 @@ const steps = [
   {
     services.length > 0 && (
       <section class="container section">
-        <div class="meta-row" style="justify-content:space-between;margin-bottom:var(--space-6)">
+        <div class="section-head">
           <h2>Services</h2>
           <a class="link" href="/services/">All services →</a>
         </div>
-        <p class="muted" style="margin:0 0 var(--space-6)">
+        <p class="muted" style="margin:calc(var(--space-2) * -1) 0 var(--space-6)">
           Web apps, PWAs, websites, desktop tools and browser extensions — from
           first sketch to launch.
         </p>
-        <div class="grid grid-2">
+        <div class="grid grid-services">
           {services.map((s) => (
             <ServiceCard service={s} />
           ))}
@@ -109,21 +87,13 @@ const steps = [
 
   <section class="container section">
     <h2>How we'll work</h2>
-    <div class="grid grid-2" style="margin-top:var(--space-4)">
-      {steps.map((st) => (
-        <div class="card">
-          <p class="eyebrow">{st.step}</p>
-          <h3>{st.title}</h3>
-          <p class="muted" style="margin:8px 0 0">{st.text}</p>
-        </div>
-      ))}
-    </div>
+    <ProcessSteps />
   </section>
 
   {
     posts.length > 0 && (
       <section class="container section">
-        <div class="meta-row" style="justify-content:space-between;margin-bottom:var(--space-6)">
+        <div class="section-head">
           <h2>Latest writing</h2>
           <a class="link" href="/blog/">All articles →</a>
         </div>
@@ -137,7 +107,7 @@ const steps = [
   }
 
   <section class="container section">
-    <div class="callout">
+    <div class="callout callout-cta">
       <p class="eyebrow">Contact</p>
       <h2 style="margin-top:8px">Have something in mind?</h2>
       <p class="muted" style="margin-top:var(--space-3)">

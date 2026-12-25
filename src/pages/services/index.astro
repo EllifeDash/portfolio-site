@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ServiceCard from "../../components/ServiceCard.astro";
+import ProcessSteps from "../../components/ProcessSteps.astro";
 import { getCollection } from "astro:content";
 import { SITE } from "../../config";
 import { profile } from "../../data/profile";
@@ -14,29 +15,6 @@ const mainServices = (await getCollection("services"))
 const otherService = (await getCollection("services")).find((s) => s.data.group === "other");
 
 const allServices = [...mainServices, ...(otherService ? [otherService] : [])];
-
-const steps = [
-  {
-    step: "01",
-    title: "Discovery",
-    text: "Walk me through your actual workflow, your users, and the conditions they work in. I ask questions before I touch a line of code.",
-  },
-  {
-    step: "02",
-    title: "Build",
-    text: "Real code, local-first architecture, no fake demo screens. I build for the environment you actually run in.",
-  },
-  {
-    step: "03",
-    title: "Test in real conditions",
-    text: "Load-shedding, patchy 4G, older hardware — we verify the system holds up where it will actually be used.",
-  },
-  {
-    step: "04",
-    title: "Deploy & support",
-    text: "You own the code, the data stays yours, and I'm available after launch for fixes, tweaks, and improvements.",
-  },
-];
 
 const faq = [
   {
@@ -104,7 +82,7 @@ const serviceLd = {
   </section>
 
   <section class="container section" style="padding-top:0">
-    <div class="grid grid-2">
+    <div class="grid grid-services">
       {mainServices.map((s) => <ServiceCard service={s} />)}
     </div>
   </section>
@@ -128,25 +106,17 @@ const serviceLd = {
 
   <section class="container section" style="padding-top:0">
     <h2>How we'll work</h2>
-    <div class="grid grid-2" style="margin-top:var(--space-4)">
-      {steps.map((st) => (
-        <div class="card">
-          <p class="eyebrow">{st.step}</p>
-          <h3>{st.title}</h3>
-          <p class="muted" style="margin:8px 0 0">{st.text}</p>
-        </div>
-      ))}
-    </div>
+    <ProcessSteps />
   </section>
 
   <section class="container section" style="padding-top:0">
     <h2>Common questions</h2>
-    <div style="margin-top:var(--space-4)">
+    <div class="faq-list">
       {
         faq.map((f) => (
-          <details class="card" style="margin-bottom:var(--space-3)">
-            <summary style="cursor:pointer;font-weight:600">{f.q}</summary>
-            <p class="muted" style="margin:12px 0 0">{f.a}</p>
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
           </details>
         ))
       }
@@ -154,7 +124,7 @@ const serviceLd = {
   </section>
 
   <section class="container section" style="padding-top:0">
-    <div class="callout">
+    <div class="callout callout-cta">
       <h3 style="margin-bottom:8px">Have something in mind?</h3>
       <p class="muted">
         Tell me what you're running and where it struggles — I'll tell you honestly what

@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
-import ProjectCard from "../../components/ProjectCard.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
 
 const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order
@@ -20,8 +20,8 @@ const projects = (await getCollection("projects")).sort(
       the stack behind it.
     </p>
 
-    <div class="grid grid-2" style="margin-top:var(--space-7)">
-      {projects.map((p) => <ProjectCard project={p} />)}
+    <div class="project-rows" style="margin-top:var(--space-7)">
+      {projects.map((p) => <ProjectRow project={p} />)}
     </div>
   </section>
 </Base>

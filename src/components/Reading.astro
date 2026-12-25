@@ -5,12 +5,13 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  article?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, article } = Astro.props;
 ---
 
-<Base title={title} description={description} image={image}>
+<Base title={title} description={description} image={image} article={article}>
   <div class="reading">
     <div class="reading-main stack">
       <slot />

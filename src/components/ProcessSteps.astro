@@ -1,0 +1,36 @@
+---
+const steps = [
+  {
+    step: "01",
+    title: "Discovery",
+    text: "Walk me through your actual workflow, your users, and the conditions they work in. I ask questions before I touch a line of code.",
+  },
+  {
+    step: "02",
+    title: "Build",
+    text: "Real code, local-first architecture, no fake demo screens. I build for the environment you actually run in.",
+  },
+  {
+    step: "03",
+    title: "Test in real conditions",
+    text: "Load-shedding, patchy 4G, older hardware — we verify the system holds up where it will actually be used.",
+  },
+  {
+    step: "04",
+    title: "Deploy & support",
+    text: "You own the code, the data stays yours, and I'm available after launch for fixes, tweaks, and improvements.",
+  },
+];
+---
+
+<ol class="steps">
+  {
+    steps.map((st) => (
+      <li class="step">
+        <span class="step-num">{st.step}</span>
+        <h3>{st.title}</h3>
+        <p>{st.text}</p>
+      </li>
+    ))
+  }
+</ol>
